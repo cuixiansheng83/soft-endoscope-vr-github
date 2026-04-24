@@ -1,0 +1,375 @@
+:root {
+  color-scheme: dark;
+  --ink: #eef7fb;
+  --muted: #9fb2bd;
+  --panel: rgba(8, 18, 24, 0.82);
+  --panel-strong: rgba(10, 28, 34, 0.94);
+  --line: rgba(169, 230, 242, 0.22);
+  --accent: #2dd4bf;
+  --accent-2: #f5c84c;
+  --danger: #f97373;
+  font-family:
+    "PingFang SC", "Microsoft YaHei", "Inter", system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #071116;
+}
+
+button {
+  font: inherit;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hud {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  width: min(420px, calc(100vw - 36px));
+  color: var(--ink);
+  pointer-events: none;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.38);
+}
+
+.hud__top,
+.step-panel,
+.controls,
+.reference-strip {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.32);
+}
+
+.hud__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 82px;
+  padding: 16px;
+  border-radius: 8px 8px 0 0;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 280px;
+  font-size: clamp(23px, 4.6vw, 32px);
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.score {
+  display: grid;
+  place-items: center;
+  flex: 0 0 70px;
+  height: 70px;
+  border: 1px solid rgba(45, 212, 191, 0.38);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgba(45, 212, 191, 0.24), rgba(9, 21, 27, 0.94));
+}
+
+.score span {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.score small {
+  margin-top: -11px;
+  color: var(--muted);
+}
+
+.step-panel {
+  min-height: 292px;
+  padding: 16px;
+  border-top: 0;
+}
+
+.step-panel__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.step-panel__meta span:last-child {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #d2f7f1;
+}
+
+h2 {
+  margin-top: 12px;
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+#stepText {
+  margin-top: 8px;
+  color: #d5e4e8;
+  font-size: 14px;
+  line-height: 1.62;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.progress span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), #7dd3fc);
+  transition: width 180ms ease;
+}
+
+.task-list {
+  display: grid;
+  gap: 8px;
+  min-height: 82px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-list li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  color: #cbdae0;
+  font-size: 13px;
+  line-height: 1.38;
+}
+
+.task-list li::before {
+  content: "";
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  margin-top: 5px;
+  border: 1px solid rgba(221, 239, 243, 0.65);
+  border-radius: 50%;
+}
+
+.task-list li.done {
+  color: #e9fffb;
+}
+
+.task-list li.done::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.7);
+}
+
+.feedback {
+  min-height: 42px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(245, 200, 76, 0.24);
+  border-radius: 8px;
+  color: #ffe9a4;
+  background: rgba(245, 200, 76, 0.08);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.feedback.bad {
+  border-color: rgba(249, 115, 115, 0.38);
+  color: #ffd4d4;
+  background: rgba(249, 115, 115, 0.1);
+}
+
+.feedback.good {
+  border-color: rgba(45, 212, 191, 0.35);
+  color: #c9fff6;
+  background: rgba(45, 212, 191, 0.1);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 48px 1fr 1.25fr;
+  gap: 8px;
+  padding: 10px;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  pointer-events: auto;
+}
+
+.controls button {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.controls button:hover,
+.controls button:focus-visible {
+  border-color: rgba(45, 212, 191, 0.65);
+  outline: none;
+}
+
+#nextBtn {
+  color: #04251f;
+  border-color: rgba(45, 212, 191, 0.75);
+  background: var(--accent);
+  font-weight: 750;
+}
+
+#nextBtn:disabled {
+  color: rgba(238, 247, 251, 0.48);
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: not-allowed;
+}
+
+.reference-strip {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(620px, calc(100vw - 36px));
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: #d9e7eb;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.reference-strip strong {
+  flex: 0 0 auto;
+  color: var(--accent-2);
+}
+
+#VRButton {
+  right: 18px !important;
+  bottom: 88px !important;
+  left: auto !important;
+  width: auto !important;
+  min-width: 128px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(45, 212, 191, 0.5) !important;
+  background: var(--panel-strong) !important;
+  color: var(--ink) !important;
+  font-family: inherit !important;
+}
+
+@media (max-width: 720px) {
+  .hud {
+    top: 10px;
+    left: 10px;
+    width: min(360px, calc(100vw - 20px));
+  }
+
+  .hud__top {
+    min-height: 70px;
+    padding: 12px;
+  }
+
+  h1 {
+    max-width: 220px;
+  }
+
+  .score {
+    flex-basis: 58px;
+    height: 58px;
+  }
+
+  .score span {
+    font-size: 21px;
+  }
+
+  .step-panel {
+    min-height: 264px;
+    padding: 12px;
+  }
+
+  .step-panel__meta {
+    font-size: 12px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  #stepText,
+  .task-list li,
+  .feedback {
+    font-size: 12px;
+  }
+
+  .reference-strip {
+    display: none;
+  }
+
+  #VRButton {
+    display: none !important;
+  }
+}
+
+@media (max-width: 460px) {
+  .controls {
+    grid-template-columns: 42px 1fr 1fr;
+  }
+
+  .hud__top {
+    align-items: flex-start;
+  }
+
+  .score {
+    flex-basis: 52px;
+    height: 52px;
+  }
+
+  .score small {
+    display: none;
+  }
+
+  .step-panel {
+    min-height: 244px;
+  }
+}

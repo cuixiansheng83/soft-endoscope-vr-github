@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>软式内镜清洗 VR 互动训练</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app" aria-label="软式内镜清洗 VR 互动训练">
+      <canvas id="scene"></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div class="hud__top">
+          <div>
+            <p class="eyebrow">VR / 桌面训练</p>
+            <h1>软式内镜清洗再处理</h1>
+          </div>
+          <div class="score" title="当前训练评分">
+            <span id="scoreValue">100</span>
+            <small>分</small>
+          </div>
+        </div>
+
+        <div class="step-panel">
+          <div class="step-panel__meta">
+            <span id="stepIndex">步骤 1 / 8</span>
+            <span id="selectedTool">未选择工具</span>
+          </div>
+          <h2 id="stepTitle">床旁预清洁</h2>
+          <p id="stepText">选择一次性湿纱布，沿插入管擦拭污染标记；再用冲洗器处理吸引/活检通道。</p>
+          <div class="progress" aria-label="当前步骤进度">
+            <span id="stepProgress"></span>
+          </div>
+          <ul id="taskList" class="task-list"></ul>
+          <p id="feedback" class="feedback">点击或在 VR 中扣动扳机选择工具，再点选发光目标。</p>
+        </div>
+
+        <div class="controls" aria-label="训练控制">
+          <button id="prevBtn" type="button" aria-label="上一步">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button id="resetBtn" type="button">重置</button>
+          <button id="nextBtn" type="button">下一步</button>
+        </div>
+      </section>
+
+      <section class="reference-strip" aria-label="训练依据">
+        <strong>训练提示</strong>
+        <span>此 App 用于情景化培训；真实作业必须遵循本院 SOP、内镜和清洗消毒设备 IFU。</span>
+      </section>
+
+      <noscript>此训练需要启用 JavaScript。</noscript>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
